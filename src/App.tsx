@@ -511,7 +511,7 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="relative z-10 w-full"
+              className="relative z-20 w-full"
             >
               <VideoTestimonials />
             </motion.div>

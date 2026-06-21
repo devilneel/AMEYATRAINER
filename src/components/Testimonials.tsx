@@ -78,21 +78,39 @@ function TransformationCard({ story }: { story: SuccessStory; key?: any }) {
     setSliderPosition(position);
   };
 
-  const handleTouchMove = (e: React.TouchEvent) => {
+  const handleTouchStart = (e: React.TouchEvent) => {
+    isDragging.current = true;
+    e.stopPropagation();
     if (e.touches.length > 0) {
       handleMove(e.touches[0].clientX);
     }
   };
 
-  const handleMouseDown = () => {
-    isDragging.current = true;
+  const handleTouchMove = (e: React.TouchEvent) => {
+    e.stopPropagation();
+    if (isDragging.current && e.touches.length > 0) {
+      handleMove(e.touches[0].clientX);
+    }
   };
 
-  const handleMouseUp = () => {
+  const handleTouchEnd = (e: React.TouchEvent) => {
     isDragging.current = false;
+    e.stopPropagation();
+  };
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    isDragging.current = true;
+    e.stopPropagation();
+    handleMove(e.clientX);
+  };
+
+  const handleMouseUp = (e: React.MouseEvent) => {
+    isDragging.current = false;
+    e.stopPropagation();
   };
 
   const handleMouseMove = (e: React.MouseEvent) => {
+    e.stopPropagation();
     if (!isDragging.current) return;
     handleMove(e.clientX);
   };
@@ -102,9 +120,11 @@ function TransformationCard({ story }: { story: SuccessStory; key?: any }) {
       {/* Before/After comparison slider centered */}
       <div 
         ref={containerRef}
-        className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-md border border-slate-200 select-none cursor-ew-resize bg-slate-200"
+        className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-md border border-slate-200 select-none cursor-ew-resize bg-slate-200 touch-none"
         onMouseMove={handleMouseMove}
         onTouchMove={handleTouchMove}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}

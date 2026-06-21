@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { MessageSquare, X, Send, Bot, Sparkles, AlertCircle } from "lucide-react";
+import { MessageSquare, X, Send, Flame, Sparkles, AlertCircle, Dumbbell } from "lucide-react";
 
 interface Message {
   id: string;
@@ -11,43 +11,43 @@ interface Message {
 const FAQ_KNOWLEDGE_BASE = [
   {
     keywords: ["grocery", "groceries", "exotic", "organic", "expensive", "buy", "market", "items"],
-    question: "Do I need to buy expensive, exotic organic grocery lists?",
-    answer: "Absolutely not! Fitelo is built 100% on simple, regular, local home-cooked dishes (e.g. roti, paneer, idli, rice, dal, sabzi). Our core philosophy lies in making smart ingredient swaps and portion calibrations rather than forcing restrictive, expensive menus."
+    question: "Do I need to buy expensive, exotic organic foods?",
+    answer: "Hey champion! Absolutely not. I design plans around standard, local, home-cooked Indian meals (roti, paneer, idli, dal, sabzi). No fancy superfoods or expensive grocery lists. Just simple, smart kitchen swaps and portion calibration that align with your lifestyle. Save that money for solid athletic gear instead!"
   },
   {
     keywords: ["trainer", "gym", "gyms", "local", "personal block", "coach"],
-    question: "How is this program different from hiring a local face-to-face gym trainer?",
-    answer: "A standard gym trainer focuses almost entirely on the 60 minutes you spend on the gym floor and often pushes high-margin supplements or synthetic fat burners. Fitelo works with you for the remaining 23 hours of the day. We tackle your metabolic rate, continuous circadian habits, stress factors, hormones (PCOS/Thyroid), and custom home-cooked dietary swaps without needing heavy weightlifting."
+    question: "How is your coaching different from a standard gym trainer?",
+    answer: "Look, a standard trainer on the gym floor only watches you for 60 minutes and often tries to sell you high-commission synthetic supplements. My coaching stays with you for all 24 hours of the day. We tackle your metabolism, hormones (TSH/PCOS), stress levels, sleep cycles, and custom daily home foods—all without demanding you lift heavy or burn out. Accountability is key!"
   },
   {
     keywords: ["workout", "workouts", "exercise", "hours", "training", "sweat", "lift"],
-    question: "Do I need to exercise 2+ hours daily like other programs insist?",
-    answer: "Not at all! 80% of sustainable fat loss and metabolic recovery happens through nutritional kitchen swaps and active lifestyle adjustments (stabilizing hormones and increasing thermal activity). We only recommend basic walk targets and simple home-friendly movement guides. No expensive gym memberships or exhaustion required."
+    question: "Do I have to live in the gym or workout 2+ hours daily?",
+    answer: "No way! That is a direct road to burnout and injury. 80% of sustainable fat loss and metabolic recovery actually happens in your kitchen through smart nutritional swaps. For workouts, we start with realistic daily walking targets and simple, strength-building home movements. No exhausting gym grind required!"
   },
   {
     keywords: ["brain fog", "fog", "protein", "low carb", "ketosis", "keto", "exhaustion", "carb"],
-    question: "Can I follow this if high-protein / low-carb gym diets gave me brain fog?",
-    answer: "Yes! Most generic gym plans starve your body of healthy carbohydrates to force short-term fluid weight loss, resulting in mood swings, hair loss, and mental exhaustion. We balance your lifestyle with native rotis, ancient grains, complex carbs, and natural fats so your energy keeps peaking while fat is steadily oxidized."
+    question: "Will I get brain fog from a low-carb diet on your plan?",
+    answer: "Absolutely not! I completely reject standard crash diets that starve your body of carbs. That is why people get hair loss, mood swings, and mental fog. We keep native rotis, ancient grains, and healthy fats locked in so your energy peaks throughout the day while your fat oxidation active metrics smash records."
   },
   {
     keywords: ["supplement", "supplements", "pills", "pill", "tea", "powder", "powders", "protein shake"],
-    question: "Will you push performance supplements, pills, or chemical powders?",
-    answer: "Absolutely never. We do not sell, endorse, or promote any supplements, pills, fast-burn teas, or chemical powders. Our lifestyle correction maps rely purely on standard, authentic cooking ingredients already present in your custom kitchen cabinet."
+    question: "Do we have to take toxic fat burners or chemical powders?",
+    answer: "Never! Over my 12 years of coaching, I have never pushed single-pill solutions, fast-burn teas, or chemical fat burners. They destroy your liver and hormones. Our entire transformation relies on standard, wholesome ingredients from your kitchen cabinet. Real clean food, real results. End of story!"
   },
   {
     keywords: ["pcos", "pcod", "thyroid", "liver", "bloating", "hormone", "hormones", "tsh"],
-    question: "How does Fitelo manage chronic conditions like PCOS and Thyroid?",
-    answer: "Our certified nutrition specialists target the root cause of hormonal resistance. By configuring Low-Glycemic Index food alternatives, stabilizing custom micro-nutrients, prioritizing healthy native fats, and tracking continuous stress triggers, we help ease thyroid levels and reverse insulin resistance naturally."
+    question: "Can you help reverse chronic issues like PCOS or Thyroid?",
+    answer: "We tackle it head-on! We reverse hormonal resistance by looking at the root cause. By introducing Low-GI food alternatives, optimizing essential trace micro-nutrients, prioritizing healthy native fats, and tracking continuous stress triggers, we help ease thyroid levels and naturally manage insulin resistance."
   },
   {
     keywords: ["rice", "potato", "potatoes", "white rice", "roti", "eat", "enjoy"],
-    question: "Can I eat white rice or potato while following the program?",
-    answer: "Yes, you can! Restricting your absolute favorite foods leads to rapid binging habits. We guide you on custom food timing and precise portion adjustments so you can comfortably enjoy clean rice or potatoes without compromising your active fat oxidation metrics."
+    question: "Can I still eat white rice and potatoes on your plan?",
+    answer: "Yes, 100%! Restricting your absolute favorite native foods is a complete trap that always triggers massive binge eating later. I will coach you on the exact food timing and precise portion control so you can comfortably eat rice or potatoes without stalling your active fat loss."
   },
   {
     keywords: ["personalize", "lifestyle plan", "personalize lifestyle", "lifestyle", "formula", "plan"],
-    question: "Let's personalize your plan - How are custom plans created?",
-    answer: "Our customized system utilizes the offline clinical knowledge base formulated over 2 Lakh+ successful Indian transformations. It relies securely on offline variables matching your current activity, height, fat percentage, and custom grocery habits to generate optimal deficit guides and native food swaps. No remote AI systems are query-linked, securing your 100% private data."
+    question: "How do you build a customized plan for my body?",
+    answer: "We tap into our offline, private knowledge base of 2 Lakh+ successful transformations. We take your height, weight, activity variables, and kitchen preferences to generate an optimal calorie-deficit guide and smart swap system—completely private and off-the-grid. No remote AI systems have access to your details!"
   }
 ];
 
@@ -57,7 +57,7 @@ export default function HelpWidget() {
     {
       id: "welcome",
       sender: "bot",
-      text: "👋 Hello! Welcome to Fitelo's Helpful Knowledge Companion. I am your 100% offline, privacy-first guide.\n\nType a keyword like 'rice', 'thyroid', 'gym', 'lifestyle plan' or select from the quick questions below to discover our natural, sustainable methods!"
+      text: "⚡ Boom! Coach Ameya here. Welcome to your personal 100% offline trainer assistant terminal!\n\nNo artificial intelligence, no robots here—just honest, certified coaching science and rock-solid accountability. Let's get you in top shape!\n\nType any fitness keyword like 'rice', 'gym', 'PCOS', 'hormones' or tap a quick-assist query card below so I can give you my honest trainer take!"
     }
   ]);
   const [inputValue, setInputValue] = useState("");
@@ -126,7 +126,7 @@ export default function HelpWidget() {
           {
             id: `msg-bot-${Date.now()}`,
             sender: "bot",
-            text: "🔍 I scanned our offline knowledge base for your query. For security and accuracy, we rely on 100% local resources! Here is our standard core philosophy:\n\n• We design around home-cooked native dishes (no fancy shopping grids).\n• We completely reject chemical supplements, pills, or fat burners.\n• 80% of transformation depends on smart kitchen swaps instead of gym exhaustion.\n\nTry checking our specific support buttons or booking your free specialist video consultation below!"
+            text: "🔍 Coach Ameya here! I scanned my custom training knowledge base for that query. Since I don't use remote AI systems to protect your data privacy, here are my core rules for you:\n\n• Kitchen Priority: 80% of your results are built right in your kitchen with smart, home-cooked swaps.\n• Clean Fuel: Zero pills, chemical powders, or toxic fat burners. Wholesome food only.\n• Consistent Movement: No exhausting hours of heavy gym work. Keep it consistent with simple walking targets and strength home routines.\n\nTry checking our specific support buttons or booking your free specialist video consultation below!"
           }
         ]);
       }
@@ -141,7 +141,7 @@ export default function HelpWidget() {
           onClick={() => setIsOpen(!isOpen)}
           id="btn-floating-help"
           className="w-14 h-14 rounded-full bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer relative group border border-slate-700/30"
-          title="Fitelo Offline Help Center"
+          title="Trainer Ameya Desk"
         >
           {isOpen ? (
             <X className="w-5 h-5 stroke-[2.5] text-white" />
@@ -171,19 +171,19 @@ export default function HelpWidget() {
             <div className="bg-white p-4 shrink-0 text-slate-800 flex items-center justify-between border-b border-sidebar-border/10 border-slate-100/90 shadow-sm shadow-slate-100/20">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-500">
-                  <Bot className="w-5.5 h-5.5 animate-pulse" />
+                  <Flame className="w-5.5 h-5.5 animate-pulse" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-bold tracking-wider uppercase text-slate-900">Fitelo Guide</span>
+                    <span className="text-xs font-black tracking-wider uppercase text-slate-900">COACH AMEYA</span>
                     <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-emerald-50 text-emerald-600 text-[9px] font-bold rounded-md border border-emerald-100">
                       <Sparkles className="w-2.5 h-2.5" />
-                      PRIVACY FIRST
+                      ACTIVE COACH
                     </span>
                   </div>
                   <div className="flex items-center gap-1 mt-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-brand-green-500 animate-pulse"></span>
-                    <span className="text-[10px] text-slate-500 font-semibold">100% Offline Companion</span>
+                    <span className="text-[10px] text-slate-500 font-bold">1-on-1 Fitness Expert</span>
                   </div>
                 </div>
               </div>
@@ -208,13 +208,13 @@ export default function HelpWidget() {
                   >
                     {!isUser && (
                       <div className="w-7 h-7 rounded-lg bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-500 shrink-0">
-                        <Bot className="w-4 h-4" />
+                        <Flame className="w-4 h-4" />
                       </div>
                     )}
                     <div
                       className={`p-3 rounded-xl text-[12px] leading-relaxed shadow-3xs ${
                         isUser
-                          ? "bg-gradient-to-r from-orange-600 to-orange-500 text-white rounded-tr-none shadow-sm shadow-orange-500/10 font-medium"
+                          ? "bg-gradient-to-r from-orange-600 to-orange-500 text-white rounded-tr-none shadow-sm shadow-orange-500/10 font-bold"
                           : "bg-white border border-slate-100 text-slate-800 rounded-tl-none whitespace-pre-line font-medium"
                       }`}
                     >
@@ -229,7 +229,7 @@ export default function HelpWidget() {
             {/* Quick buttons helper tray */}
             <div className="p-3 bg-white border-t border-slate-100 shrink-0">
               <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-2 block">
-                Quick Assist Questions
+                Tap to Ask Coach Ameya
               </span>
               <div className="flex gap-2 overflow-x-auto pb-1.5 no-scrollbar scroll-smooth">
                 {FAQ_KNOWLEDGE_BASE.map((faq, idx) => (

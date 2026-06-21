@@ -16,6 +16,7 @@ interface DisplayCardProps {
   iconClassName?: string;
   titleClassName?: string;
   key?: React.Key;
+  onClick?: () => void;
 }
 
 function DisplayCard({
@@ -26,9 +27,11 @@ function DisplayCard({
   date = "Just now",
   iconClassName = "text-orange-500",
   titleClassName = "text-orange-500",
+  onClick,
 }: DisplayCardProps) {
   return (
     <div
+      onClick={onClick}
       className={cn(
         "relative flex h-40 w-[18.5rem] xs:w-[21rem] sm:w-[23rem] -skew-y-[6deg] select-none flex-col justify-between rounded-2xl border-2 border-orange-200 bg-white px-5 py-4 transition-all duration-500 hover:border-orange-500 hover:scale-[1.04] hover:shadow-xl shadow-md [&>*]:flex [&>*]:items-center [&>*]:gap-2 overflow-hidden z-10",
         className
@@ -51,18 +54,19 @@ function DisplayCard({
 }
 
 export default function FastActionBonuses() {
+  const [activeIndex, setActiveIndex] = React.useState(2);
+
   const handleCtaClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     document.getElementById("assessment-section")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const bonuses: DisplayCardProps[] = [
+  const rawBonuses = [
     {
       title: "Bonus #1",
       description: 'The "Executive Travel" Protocol',
       date: "✔ Stay lean while living in hotels",
       icon: <Hotel className="w-4 h-4 text-orange-500" />,
-      className: "[grid-area:stack] hover:-translate-y-12 hover:z-30 before:absolute before:w-[100%] before:outline-1 before:rounded-xl before:outline-orange-100 before:h-[100%] before:content-[''] before:bg-blend-overlay before:bg-white/40 grayscale-[35%] hover:before:opacity-0 before:transition-opacity before:duration-700 hover:grayscale-0 before:left-0 before:top-0 z-10 cursor-pointer",
       titleClassName: "text-orange-500",
     },
     {
@@ -70,7 +74,6 @@ export default function FastActionBonuses() {
       description: 'The "Client Dinner" Cheat Sheet',
       date: "✔ Italian, Indian, or Chinese smart swaps",
       icon: <Utensils className="w-4 h-4 text-orange-500" />,
-      className: "[grid-area:stack] translate-x-4 translate-y-3 sm:translate-x-12 sm:translate-y-8 hover:-translate-y-6 hover:z-30 before:absolute before:w-[100%] before:outline-1 before:rounded-xl before:outline-orange-100 before:h-[100%] before:content-[''] before:bg-blend-overlay before:bg-white/40 grayscale-[35%] hover:before:opacity-0 before:transition-opacity before:duration-700 hover:grayscale-0 before:left-0 before:top-0 z-20 cursor-pointer",
       titleClassName: "text-orange-500",
     },
     {
@@ -78,7 +81,6 @@ export default function FastActionBonuses() {
       description: "Alcohol & Social Guide",
       date: "✔ Enjoy your drink without the beer belly",
       icon: <Wine className="w-4 h-4 text-orange-500" />,
-      className: "[grid-area:stack] translate-x-8 translate-y-6 sm:translate-x-24 sm:translate-y-16 hover:-translate-y-2 hover:z-30 cursor-pointer z-20 border-orange-400",
       titleClassName: "text-orange-500",
     },
   ];
@@ -129,22 +131,38 @@ export default function FastActionBonuses() {
           </div>
 
           {/* COLUMN 2: 3D Stack Arena (On mobile: middle, On desktop: right) */}
-          <div className="lg:col-span-7 flex items-center justify-center min-h-[300px] sm:min-h-[400px] lg:min-h-[450px] relative w-full overflow-visible">
+          <div className="lg:col-span-7 flex flex-col items-center justify-center min-h-[340px] sm:min-h-[400px] lg:min-h-[450px] relative w-full overflow-visible">
             {/* Shift cards slightly on desktop to balance the margin skew effect */}
             <div className="grid [grid-template-areas:'stack'] place-items-center opacity-100 ease-out duration-700 overflow-visible lg:-translate-x-12 xl:-translate-x-8">
-              {bonuses.map((card, index) => (
-                <DisplayCard 
-                  key={index}
-                  className={card.className}
-                  icon={card.icon}
-                  title={card.title}
-                  description={card.description}
-                  date={card.date}
-                  iconClassName={card.iconClassName}
-                  titleClassName={card.titleClassName}
-                />
-              ))}
+              {rawBonuses.map((card, index) => {
+                const depthIndex = (index - activeIndex + 3) % 3;
+                let finalClass = "";
+
+                if (depthIndex === 0) {
+                  finalClass = "[grid-area:stack] translate-x-8 translate-y-6 sm:translate-x-24 sm:translate-y-16 hover:-translate-y-2 z-30 cursor-pointer border-orange-400 grayscale-0 transition-all duration-500 opacity-100 scale-100 shadow-xl";
+                } else if (depthIndex === 2) {
+                  finalClass = "[grid-area:stack] translate-x-4 translate-y-3 sm:translate-x-12 sm:translate-y-8 hover:-translate-y-6 z-20 cursor-pointer border-orange-200 grayscale-[35%] opacity-90 transition-all duration-500 scale-95 before:absolute before:inset-0 before:bg-white/40 before:rounded-2xl shadow-md";
+                } else {
+                  finalClass = "[grid-area:stack] translate-x-0 translate-y-0 hover:-translate-y-12 z-10 cursor-pointer border-orange-100 grayscale-[60%] opacity-80 transition-all duration-500 scale-90 before:absolute before:inset-0 before:bg-white/50 before:rounded-2xl shadow-sm";
+                }
+
+                return (
+                  <DisplayCard 
+                    key={index}
+                    className={finalClass}
+                    icon={card.icon}
+                    title={card.title}
+                    description={card.description}
+                    date={card.date}
+                    iconClassName="text-orange-500"
+                    titleClassName={card.titleClassName}
+                    onClick={() => setActiveIndex(index)}
+                  />
+                );
+              })}
             </div>
+            
+
           </div>
 
           {/* CTA Bottom Section (Visible only on Mobile & Tablet, hidden on desktop to avoid layout conflicts) */}

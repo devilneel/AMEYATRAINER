@@ -226,8 +226,24 @@ export default function VideoTestimonials() {
     setActiveIndex(index);
   };
 
+  const touchStart = useRef<number>(0);
+
+  const handleTouchStartX = (e: React.TouchEvent) => {
+    touchStart.current = e.changedTouches[0].clientX;
+  };
+
+  const handleTouchEndX = (e: React.TouchEvent) => {
+    const touchEnd = e.changedTouches[0].clientX;
+    const diff = touchStart.current - touchEnd;
+    if (diff > 50) {
+      handleNext();
+    } else if (diff < -50) {
+      handlePrev();
+    }
+  };
+
   return (
-    <section id="video-testimonials" className="bg-white py-8 sm:py-12 border-y border-slate-100 overflow-hidden select-none">
+    <section id="video-testimonials" className="bg-white py-8 sm:py-12 border-y border-slate-100 overflow-x-clip overflow-y-visible select-none relative z-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         
         {/* Decorative Background Blob */}
@@ -270,7 +286,11 @@ export default function VideoTestimonials() {
           </button>
 
           {/* 3D Stacked Cards Parent Container */}
-          <div className="relative w-full h-[760px] xs:h-[720px] sm:h-[780px] md:h-[780px] lg:h-[760px] xl:h-[740px] flex items-center justify-center overflow-visible">
+          <div 
+            className="relative w-full h-[760px] xs:h-[750px] sm:h-[780px] md:h-[820px] lg:h-[850px] xl:h-[860px] flex items-center justify-center overflow-visible"
+            onTouchStart={handleTouchStartX}
+            onTouchEnd={handleTouchEndX}
+          >
             {TESTIMONIALS.map((item, index) => {
               const rel = getRelativeOffset(index);
               const isActive = rel === 0;
@@ -281,8 +301,8 @@ export default function VideoTestimonials() {
               const xOffset = rel === 0 
                 ? "0%" 
                 : rel === -1 
-                ? (isMobile ? "-20%" : "-35%") 
-                : (isMobile ? "20%" : "35%");
+                ? (isMobile ? "-22%" : "-35%") 
+                : (isMobile ? "22%" : "35%");
               
               const rotate = rel === 0 ? 0 : rel === -1 ? -4 : 4;
 
@@ -301,17 +321,13 @@ export default function VideoTestimonials() {
                     stiffness: 260,
                     damping: 24,
                   }}
-                  drag={isActive ? "x" : false}
-                  dragConstraints={{ left: 0, right: 0 }}
-                  onDragEnd={(_event, info) => {
-                    if (info.offset.x > 50) {
-                      handlePrev();
-                    } else if (info.offset.x < -50) {
-                      handleNext();
+                  onClick={() => {
+                    if (!isActive) {
+                      setActiveIndex(index);
                     }
                   }}
-                  className={`absolute w-[74vw] xs:w-[78vw] sm:w-[340px] md:w-[350px] lg:w-[380px] top-1/2 -translate-y-1/2 transition-shadow ${
-                    isActive ? "shadow-xl border-orange-200/25" : "pointer-events-none select-none"
+                  className={`absolute w-[265px] xs:w-[290px] sm:w-[325px] md:w-[340px] lg:w-[360px] top-1/2 -translate-y-1/2 transition-shadow cursor-pointer ${
+                    isActive ? "shadow-xl border-orange-200/25" : "shadow-md hover:scale-[0.84] active:scale-95 duration-300"
                   }`}
                 >
                   <VideoCard item={item} />
