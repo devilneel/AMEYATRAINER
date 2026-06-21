@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Fitelo - Diet \u0026 Weight Loss Clinic",
+  "description": "Rebuilt premium Fitelo landing page with a personal metabolic assessment quiz, real-time BMI diagnostics, meal planner, wellness consultant booking, and a server-side Gemini AI Nutritionist.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
